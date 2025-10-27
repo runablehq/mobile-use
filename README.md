@@ -77,8 +77,9 @@ npx mobile-use instruction.txt
 
 ## 📱 Requirements
 
-- Android phone or Emulator running in background(iOS not supported yet)
-- [Android SDK Platform Tools](https://developer.android.com/studio/releases/platform-tools) installed (`adb`)(For Emulators)
+- Android phone or Emulator running in background
+- iOS device or simulator (experimental)
+- [Android SDK Platform Tools](https://developer.android.com/studio/releases/platform-tools) installed (`adb`)(For Android Emulators)
 - USB Debugging enabled
 
 ---
@@ -95,7 +96,6 @@ Join our developer Discord — we’re shaping the roadmap with the community!
 
 ## 🧩 What's Coming Next?
 
-- iOS support (experimental)
 - Visual workflows
 - Common protocol for mobiles, browsers and computers
 
