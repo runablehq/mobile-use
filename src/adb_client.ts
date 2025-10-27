@@ -110,12 +110,17 @@ export class ADBClient {
   }
 
   async init() {
-    await this.shell("settings put global window_animation_scale 0");
-    await this.shell("settings put global transition_animation_scale 0");
-    await this.shell("settings put global animator_duration_scale 0");
+    if (process.platform !== 'darwin') { // Disable animations only for Android
+      await this.shell("settings put global window_animation_scale 0");
+      await this.shell("settings put global transition_animation_scale 0");
+      await this.shell("settings put global animator_duration_scale 0");
+    }
   }
 
   async screenshot() {
+    if (process.platform === 'darwin') {
+      throw new Error("Screenshot functionality not yet implemented for iOS");
+    }
     const { stdout } = await execAsync(
       `"${this.adbPath}" exec-out screencap -p`,
       {
@@ -131,6 +136,9 @@ export class ADBClient {
   }
 
   async screenSize() {
+    if (process.platform === 'darwin') {
+      throw new Error("Screen size functionality not yet implemented for iOS");
+    }
     const { stdout } = await this.execOut("wm size");
     const match = stdout.match(/Physical size: (\d+)x(\d+)/);
     if (!match) {
@@ -143,25 +151,43 @@ export class ADBClient {
   }
 
   async execOut(command: string) {
+    if (process.platform === 'darwin') {
+      throw new Error("ExecOut functionality not yet implemented for iOS");
+    }
     return execAsync(`"${this.adbPath}" exec-out ${command}`);
   }
 
   async shell(command: string) {
+    if (process.platform === 'darwin') {
+      // Implement the iOS equivalent using applescript or other means
+      // Example:  osascript -e 'tell application "System Events" to keystroke "a"'
+      console.warn("Shell commands are not yet implemented for iOS.  Command:", command)
+      return;
+    }
     return execAsync(`"${this.adbPath}" shell ${command}`);
   }
 
   async doubleTap(coordinate: Coordinate) {
+    if (process.platform === 'darwin') {
+      throw new Error("Double Tap functionality not yet implemented for iOS");
+    }
     const { x, y } = coordinate;
     await this.shell(`input tap ${x} ${y}`);
     return this.shell(`input tap ${x} ${y}`);
   }
 
   async tap(coordinate: Coordinate) {
+    if (process.platform === 'darwin') {
+      throw new Error("Tap functionality not yet implemented for iOS");
+    }
     const { x, y } = coordinate;
     return this.shell(`input tap ${x} ${y}`);
   }
 
   async swipe(start: Coordinate, end: Coordinate, duration: number = 300) {
+    if (process.platform === 'darwin') {
+      throw new Error("Swipe functionality not yet implemented for iOS");
+    }
     const { x: startX, y: startY } = start;
     const { x: endX, y: endY } = end;
     return this.shell(
@@ -170,10 +196,16 @@ export class ADBClient {
   }
 
   async type(text: string) {
+    if (process.platform === 'darwin') {
+      throw new Error("Type functionality not yet implemented for iOS");
+    }
     return this.shell(`input text "${text.replace(/["\s]/g, "\\ ")}"`);
   }
 
   async keyPress(key: string) {
+    if (process.platform === 'darwin') {
+      throw new Error("Key Press functionality not yet implemented for iOS");
+    }
     const androidKey = ANDROID_KEY_EVENTS[key.toLowerCase()];
     if (!androidKey) {
       throw new Error(`Unsupported key: ${key}`);
@@ -183,6 +215,9 @@ export class ADBClient {
   }
 
   async listPackages(filter?: string) {
+    if (process.platform === 'darwin') {
+      throw new Error("List Packages functionality not yet implemented for iOS");
+    }
     const { stdout } = await this.execOut(`pm list packages ${filter || ""}`);
     return stdout
       .split("\n")
@@ -191,6 +226,9 @@ export class ADBClient {
   }
 
   async openApp(packageName: string) {
+    if (process.platform === 'darwin') {
+      throw new Error("Open App functionality not yet implemented for iOS");
+    }
     const result = await this.shell(`monkey -p ${packageName} 1`);
     if (result.stderr && result.stderr.includes("No activities found")) {
       throw new Error(`Failed to open app: ${result.stderr}`);
@@ -199,6 +237,9 @@ export class ADBClient {
   }
 
   async dumpUI() {
+    if (process.platform === 'darwin') {
+      throw new Error("Dump UI functionality not yet implemented for iOS");
+    }
     try {
       const { stdout } = await this.execOut(
         `uiautomator dump --compressed /dev/tty`
