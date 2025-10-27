@@ -1,7 +1,7 @@
 <div align="center">
 
 # 📱 mobile-use  
-**Use AI to control your Android phone — with natural language.**
+**Use AI to control your Android and iOS phones — with natural language.**
 
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)  
 [![Join Discord](https://img.shields.io/badge/Join-Discord-purple.svg)](https://discord.gg/BcWWRCnap6)  
@@ -16,7 +16,7 @@ https://github.com/user-attachments/assets/88ab0a2d-d6e6-4d80-922e-b13d3ae91c85
 
 ## ✨ What is this?
 
-**`mobile-use`** lets you control your Android phone using simple, natural-language instructions.
+**`mobile-use`** lets you control your Android and iOS phones using simple, natural-language instructions.
 
 Just type:
 
@@ -77,9 +77,11 @@ npx mobile-use instruction.txt
 
 ## 📱 Requirements
 
-- Android phone or Emulator running in background(iOS not supported yet)
-- [Android SDK Platform Tools](https://developer.android.com/studio/releases/platform-tools) installed (`adb`)(For Emulators)
-- USB Debugging enabled
+- Android phone or Emulator running in background
+- iOS device or simulator
+- [Android SDK Platform Tools](https://developer.android.com/studio/releases/platform-tools) installed (`adb`)(For Android Emulators)
+- USB Debugging enabled (Android)
+- XCode installed (iOS)
 
 ---
 
@@ -95,7 +97,6 @@ Join our developer Discord — we’re shaping the roadmap with the community!
 
 ## 🧩 What's Coming Next?
 
-- iOS support (experimental)
 - Visual workflows
 - Common protocol for mobiles, browsers and computers
 
